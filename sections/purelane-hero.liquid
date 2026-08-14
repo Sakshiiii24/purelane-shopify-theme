@@ -1,0 +1,580 @@
+{%- comment -%}
+  Purelane Hero Section
+  Authoritative Implementation for Troopod Shopify Assignment (Milestone 2)
+{%- endcomment -%}
+
+<section
+  id="hero"
+  class="purelane-section purelane-hero-section"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-hero"
+  data-autorotate="{{ section.settings.autorotate }}"
+  data-autorotate-speed="{{ section.settings.autorotate_speed | default: 3800 }}"
+>
+  <div class="purelane-wrap">
+    <div class="purelane-hero-grid">
+
+      {%- comment -%} Desktop Promise Badges Rail (Right side fixed column on desktop) {%- endcomment -%}
+      <div class="purelane-hero-badges purelane-glass-2 badges glass-2" role="group" aria-label="Product promises">
+        <div class="purelane-badge badge">
+          <span class="purelane-bi bi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+              <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+            </svg>
+          </span>
+          <span>{{ section.settings.badge_1_text | default: 'Plant<br>powered' }}</span>
+        </div>
+        <div class="purelane-badge badge">
+          <span class="purelane-bi bi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/>
+              <path d="m9 12 2.2 2.2L15.4 10"/>
+            </svg>
+          </span>
+          <span>{{ section.settings.badge_2_text | default: 'Safe for<br>kids & pets' }}</span>
+        </div>
+        <div class="purelane-badge badge">
+          <span class="purelane-bi bi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.4"/>
+              <path d="M6.4 17.6 17.6 6.4"/>
+            </svg>
+          </span>
+          <span>{{ section.settings.badge_3_text | default: 'Zero harsh<br>chemicals' }}</span>
+        </div>
+      </div>
+
+      {%- comment -%} Hero Copy Column {%- endcomment -%}
+      <div class="purelane-hero-copy hero-copy">
+        <h1 class="purelane-d1 d1 purelane-rv rv in">
+          {{ section.settings.heading_line_1 | default: 'Clean' }}<br>
+          {{ section.settings.heading_line_2 | default: 'That' }}<br>
+          <span class="purelane-lime lime">{{ section.settings.heading_highlight | default: 'Lasts' }}</span>
+        </h1>
+
+        <div class="purelane-rule rule purelane-rv rv rv-d1 in" aria-hidden="true">
+          <i></i>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+            <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+          </svg>
+          <i></i>
+        </div>
+
+        {%- if section.settings.lede_text != blank -%}
+          <p class="purelane-lede lede purelane-rv rv rv-d2 in">
+            {{ section.settings.lede_text }}
+          </p>
+        {%- endif -%}
+
+        <div class="purelane-hero-cta hero-cta purelane-rv rv rv-d3 in">
+          {%- if section.settings.primary_cta_label != blank -%}
+            <a href="{{ section.settings.primary_cta_link | default: '#shop' }}" class="purelane-btn purelane-btn-primary btn btn-primary">
+              {{ section.settings.primary_cta_label }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h13m-5-6 6 6-6 6"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.secondary_cta_label != blank -%}
+            <a href="{{ section.settings.secondary_cta_link | default: '#how' }}" class="purelane-btn purelane-btn-ghost btn btn-ghost">
+              {{ section.settings.secondary_cta_label }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Mobile Badges Strip (Visible under CTAs on mobile) {%- endcomment -%}
+        <div class="purelane-badgestrip badgestrip purelane-rv rv rv-d4 in">
+          <div class="purelane-glass-2 glass-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+              <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+            </svg>
+            {{ section.settings.badge_1_short | default: 'Plant powered' }}
+          </div>
+          <div class="purelane-glass-2 glass-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/>
+              <path d="m9 12 2.2 2.2L15.4 10"/>
+            </svg>
+            {{ section.settings.badge_2_short | default: 'Kids & pet safe' }}
+          </div>
+          <div class="purelane-glass-2 glass-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.4"/>
+              <path d="M6.4 17.6 17.6 6.4"/>
+            </svg>
+            {{ section.settings.badge_3_short | default: 'Zero harsh chem' }}
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} Hero Product Visual Stage {%- endcomment -%}
+      <div class="purelane-hero-prod hero-prod" id="heroProd-{{ section.id }}">
+        <div class="purelane-hstage hstage" id="hstage-{{ section.id }}">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign p1 = block.settings.product_1
+                assign p2 = block.settings.product_2
+                assign p3 = block.settings.product_3
+
+                assign prod_count = 0
+                if p1 != blank
+                  assign prod_count = prod_count | plus: 1
+                endif
+                if p2 != blank
+                  assign prod_count = prod_count | plus: 1
+                endif
+                if p3 != blank
+                  assign prod_count = prod_count | plus: 1
+                endif
+
+                if prod_count == 0
+                  assign prod_count = 1
+                endif
+
+                assign hs_class = 'hs' | append: prod_count
+
+                comment
+                  Price calculation logic from real Shopify product data
+                endcomment
+                assign calc_total_price = 0
+                assign calc_total_compare = 0
+                assign all_available = true
+
+                if p1 != blank
+                  assign calc_total_price = calc_total_price | plus: p1.price
+                  if p1.compare_at_price > p1.price
+                    assign calc_total_compare = calc_total_compare | plus: p1.compare_at_price
+                  else
+                    assign calc_total_compare = calc_total_compare | plus: p1.price
+                  endif
+                  if p1.available == false
+                    assign all_available = false
+                  endif
+                endif
+
+                if p2 != blank
+                  assign calc_total_price = calc_total_price | plus: p2.price
+                  if p2.compare_at_price > p2.price
+                    assign calc_total_compare = calc_total_compare | plus: p2.compare_at_price
+                  else
+                    assign calc_total_compare = calc_total_compare | plus: p2.price
+                  endif
+                  if p2.available == false
+                    assign all_available = false
+                  endif
+                endif
+
+                if p3 != blank
+                  assign calc_total_price = calc_total_price | plus: p3.price
+                  if p3.compare_at_price > p3.price
+                    assign calc_total_compare = calc_total_compare | plus: p3.compare_at_price
+                  else
+                    assign calc_total_compare = calc_total_compare | plus: p3.price
+                  endif
+                  if p3.available == false
+                    assign all_available = false
+                  endif
+                endif
+
+                comment
+                  Fallbacks if settings specify custom label/price
+                endcomment
+                assign offer_label = block.settings.label
+                if offer_label == blank
+                  if prod_count == 1
+                    assign offer_label = 'Single bottle'
+                  elsif prod_count == 2
+                    assign offer_label = 'Any 2 products'
+                  else
+                    assign offer_label = 'Any 3 products'
+                  endif
+                endif
+
+                assign display_price = ''
+                if block.settings.custom_price != blank
+                  assign display_price = block.settings.custom_price
+                elsif calc_total_price > 0
+                  assign display_price = calc_total_price | money
+                else
+                  assign display_price = '₹200'
+                endif
+
+                assign display_compare = ''
+                if block.settings.custom_compare_price != blank
+                  assign display_compare = block.settings.custom_compare_price
+                elsif calc_total_compare > calc_total_price
+                  assign display_compare = calc_total_compare | money
+                endif
+
+                assign display_savings = ''
+                if block.settings.custom_savings != blank
+                  assign display_savings = block.settings.custom_savings
+                elsif calc_total_compare > calc_total_price
+                  assign diff = calc_total_compare | minus: calc_total_price
+                  assign diff_formatted = diff | money
+                  assign display_savings = 'Save ' | append: diff_formatted
+                endif
+              -%}
+
+              <div
+                class="purelane-hslide hslide {{ hs_class }} {% if forloop.first %}on{% endif %}"
+                data-n="{{ forloop.index }}"
+                {{ block.shopify_attributes }}
+              >
+                {%- comment -%} Product Layer 1 {%- endcomment -%}
+                {%- if p1 != blank and p1.featured_image != blank -%}
+                  <img
+                    src="{{ p1.featured_image | image_url: width: 800 }}"
+                    srcset="
+                      {{ p1.featured_image | image_url: width: 380 }} 380w,
+                      {{ p1.featured_image | image_url: width: 560 }} 560w,
+                      {{ p1.featured_image | image_url: width: 800 }} 800w
+                    "
+                    sizes="(max-width: 760px) 70vw, (max-width: 1200px) 44vw, 560px"
+                    alt="{{ p1.featured_image.alt | default: p1.title | escape }}"
+                    class="purelane-hp hp a d1"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
+                    decoding="async"
+                    width="{{ p1.featured_image.width }}"
+                    height="{{ p1.featured_image.height }}"
+                  >
+                {%- else -%}
+                  <img
+                    src="{{ 'purelane-kitchen-cleaner.jpg' | asset_url }}"
+                    alt="{{ p1.title | default: 'Purelane Kitchen Cleaner' | escape }}"
+                    class="purelane-hp hp a d1"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
+                    decoding="async"
+                    width="600"
+                    height="600"
+                  >
+                {%- endif -%}
+
+                {%- comment -%} Product Layer 2 (if 2 or 3 products) {%- endcomment -%}
+                {%- if prod_count >= 2 -%}
+                  {%- if p2 != blank and p2.featured_image != blank -%}
+                    <img
+                      src="{{ p2.featured_image | image_url: width: 800 }}"
+                      srcset="
+                        {{ p2.featured_image | image_url: width: 380 }} 380w,
+                        {{ p2.featured_image | image_url: width: 560 }} 560w,
+                        {{ p2.featured_image | image_url: width: 800 }} 800w
+                      "
+                      sizes="(max-width: 760px) 70vw, (max-width: 1200px) 44vw, 560px"
+                      alt="{{ p2.featured_image.alt | default: p2.title | escape }}"
+                      class="purelane-hp hp b d2"
+                      loading="lazy"
+                      decoding="async"
+                      width="{{ p2.featured_image.width }}"
+                      height="{{ p2.featured_image.height }}"
+                    >
+                  {%- else -%}
+                    <img
+                      src="{{ 'purelane-tap-cleaner.jpg' | asset_url }}"
+                      alt="{{ p2.title | default: 'Purelane Tap Cleaner' | escape }}"
+                      class="purelane-hp hp b d2"
+                      loading="lazy"
+                      decoding="async"
+                      width="600"
+                      height="600"
+                    >
+                  {%- endif -%}
+                {%- endif -%}
+
+                {%- comment -%} Product Layer 3 (if 3 products) {%- endcomment -%}
+                {%- if prod_count >= 3 -%}
+                  {%- if p3 != blank and p3.featured_image != blank -%}
+                    <img
+                      src="{{ p3.featured_image | image_url: width: 800 }}"
+                      srcset="
+                        {{ p3.featured_image | image_url: width: 380 }} 380w,
+                        {{ p3.featured_image | image_url: width: 560 }} 560w,
+                        {{ p3.featured_image | image_url: width: 800 }} 800w
+                      "
+                      sizes="(max-width: 760px) 70vw, (max-width: 1200px) 44vw, 560px"
+                      alt="{{ p3.featured_image.alt | default: p3.title | escape }}"
+                      class="purelane-hp hp c d3"
+                      loading="lazy"
+                      decoding="async"
+                      width="{{ p3.featured_image.width }}"
+                      height="{{ p3.featured_image.height }}"
+                    >
+                  {%- else -%}
+                    <img
+                      src="{{ 'purelane-floor-cleaner.jpg' | asset_url }}"
+                      alt="{{ p3.title | default: 'Purelane Floor Cleaner' | escape }}"
+                      class="purelane-hp hp c d3"
+                      loading="lazy"
+                      decoding="async"
+                      width="600"
+                      height="600"
+                    >
+                  {%- endif -%}
+                {%- endif -%}
+
+                {%- comment -%} Price Tag Glass Pill {%- endcomment -%}
+                <div class="purelane-glass-2 purelane-ptag ptag">
+                  <span class="lbl">{{ offer_label }}</span>
+                  <span class="val">
+                    <strong>{{ display_price }}</strong>
+                    {%- if display_compare != blank -%}
+                      <s>{{ display_compare }}</s>
+                    {%- endif -%}
+                  </span>
+                  {%- if all_available == false -%}
+                    <span class="cut purelane-cut-soldout">Sold Out</span>
+                  {%- elsif display_savings != blank -%}
+                    <span class="cut">{{ display_savings }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            {%- comment -%} Default Stage Placeholder if no blocks present {%- endcomment -%}
+            <div class="purelane-hslide hslide hs1 on" data-n="1">
+              <div class="purelane-hp hp purelane-hp-fallback a d1" role="img" aria-label="Purelane Product">
+                <svg viewBox="0 0 380 1177" width="380" height="1177" aria-hidden="true">
+                  <rect x="72.2" y="235.4" width="235.6" height="941.6" rx="37.7" fill="#6b55b8"/>
+                </svg>
+              </div>
+              <div class="purelane-glass-2 purelane-ptag ptag">
+                <span class="lbl">Single bottle</span>
+                <span class="val"><strong>₹200</strong><s>₹299</s></span>
+                <span class="cut">33% off</span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Navigation Dots Controls {%- endcomment -%}
+        {%- if section.blocks.size > 1 -%}
+          <div class="purelane-hdots hdots" id="hdots-{{ section.id }}" role="tablist" aria-label="Hero slide selection">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="{% if forloop.first %}on{% endif %}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="Show {{ forloop.index }} product slide"
+                data-slide-index="{{ forloop.index0 }}"
+              ></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Hero",
+  "tag": "section",
+  "class": "purelane-hero-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "Clean"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "That"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading Highlight Word (Lime)",
+      "default": "Lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "lede_text",
+      "label": "Lede / Subheading",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "header",
+      "content": "Call to Actions"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary CTA Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA Label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "Product Promise Badges"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Badge 1 Desktop Text",
+      "default": "Plant<br>powered"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_short",
+      "label": "Badge 1 Mobile Text",
+      "default": "Plant powered"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Badge 2 Desktop Text",
+      "default": "Safe for<br>kids & pets"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_short",
+      "label": "Badge 2 Mobile Text",
+      "default": "Kids & pet safe"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_text",
+      "label": "Badge 3 Desktop Text",
+      "default": "Zero harsh<br>chemicals"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_short",
+      "label": "Badge 3 Mobile Text",
+      "default": "Zero harsh chem"
+    },
+    {
+      "type": "header",
+      "content": "Rotation Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autorotate",
+      "label": "Enable Auto-rotation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autorotate_speed",
+      "min": 2000,
+      "max": 9000,
+      "step": 200,
+      "unit": "ms",
+      "label": "Auto-rotate Speed",
+      "default": 3800
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Product Slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Primary Product"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Second Product (Optional)"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Third Product (Optional)"
+        },
+        {
+          "type": "header",
+          "content": "Offer Overrides (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Offer Tag (e.g. Single bottle / Any 2 products)",
+          "placeholder": "Leave empty for auto label"
+        },
+        {
+          "type": "text",
+          "id": "custom_price",
+          "label": "Custom Price Display Override",
+          "placeholder": "e.g. ₹200"
+        },
+        {
+          "type": "text",
+          "id": "custom_compare_price",
+          "label": "Custom Compare-at Price Override",
+          "placeholder": "e.g. ₹299"
+        },
+        {
+          "type": "text",
+          "id": "custom_savings",
+          "label": "Custom Savings Badge Override",
+          "placeholder": "e.g. 33% off or Save ₹249"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Hero",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "label": "Single bottle",
+            "custom_price": "₹200",
+            "custom_compare_price": "₹299",
+            "custom_savings": "33% off"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "label": "Any 2 products",
+            "custom_price": "₹349",
+            "custom_compare_price": "₹598",
+            "custom_savings": "Save ₹249"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "label": "Any 3 products",
+            "custom_price": "₹499",
+            "custom_compare_price": "₹897",
+            "custom_savings": "Save ₹398"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
