@@ -1,0 +1,282 @@
+{% comment %}
+  Purelane Reusable Combo Card Snippet
+  Accepts:
+  - card_product: {Object} Main Product Liquid object for the combo (required for real pricing/ATC)
+  - block: {Object} Theme Editor block object containing merchant presentation settings
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true
+{% endcomment %}
+
+{%- liquid
+  assign block_settings = block.settings
+  assign is_featured = block_settings.is_featured | default: false
+  
+  assign combo_title = block_settings.title
+  if combo_title == blank and card_product != blank
+    assign combo_title = card_product.title
+  endif
+
+  assign is_available = true
+  assign has_compare_at = false
+  assign discount_diff = 0
+
+  if card_product != blank
+    assign is_available = card_product.available
+    if card_product.compare_at_price > card_product.price
+      assign has_compare_at = true
+      assign discount_diff = card_product.compare_at_price | minus: card_product.price
+    endif
+  endif
+
+  assign save_text = block_settings.save_badge_text
+  if save_text == blank and has_compare_at
+    assign discount_diff_money = discount_diff | money
+    assign save_text = 'You save ' | append: discount_diff_money
+  endif
+-%}
+
+<article class="purelane-glass purelane-combo glass combo {% if is_featured %}hero-combo{% endif %} purelane-rv rv">
+  <div class="purelane-tray tray">
+    {%- if save_text != blank -%}
+      <span class="purelane-save save">{{ save_text }}</span>
+    {%- endif -%}
+
+    {%- if block_settings.custom_badge != blank -%}
+      <span class="purelane-flag flag">{{ block_settings.custom_badge }}</span>
+    {%- endif -%}
+
+    {%- comment -%} Product Stack in Card Tray {%- endcomment -%}
+    <div class="purelane-stack stack" aria-label="Included items preview">
+      {%- liquid
+        assign has_item_1 = false
+        assign has_item_2 = false
+        assign has_item_3 = false
+
+        if block_settings.item_1_product != blank or block_settings.item_1_label != blank
+          assign has_item_1 = true
+        endif
+        if block_settings.item_2_product != blank or block_settings.item_2_label != blank
+          assign has_item_2 = true
+        endif
+        if block_settings.item_3_product != blank or block_settings.item_3_label != blank
+          assign has_item_3 = true
+        endif
+      -%}
+
+      {%- if has_item_1 -%}
+        {%- assign item1_prod = block_settings.item_1_product -%}
+        <span class="purelane-stack-item it">
+          {%- if item1_prod != blank and item1_prod.featured_image != blank -%}
+            <img
+              src="{{ item1_prod.featured_image | image_url: width: 140 }}"
+              srcset="{{ item1_prod.featured_image | image_url: width: 70 }} 70w, {{ item1_prod.featured_image | image_url: width: 140 }} 140w"
+              sizes="70px"
+              alt="{{ item1_prod.featured_image.alt | default: block_settings.item_1_label | escape }}"
+              loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+              decoding="async"
+              width="70"
+              height="70"
+            >
+          {%- elsif card_product != blank and card_product.featured_image != blank and has_item_2 == false -%}
+            <img
+              src="{{ card_product.featured_image | image_url: width: 140 }}"
+              srcset="{{ card_product.featured_image | image_url: width: 70 }} 70w, {{ card_product.featured_image | image_url: width: 140 }} 140w"
+              sizes="70px"
+              alt="{{ card_product.featured_image.alt | default: block_settings.item_1_label | escape }}"
+              loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+              decoding="async"
+              width="70"
+              height="70"
+            >
+          {%- else -%}
+            {%- liquid
+              assign p_cls1 = 'p-kitchen'
+              assign l1_down = block_settings.item_1_label | downcase
+              if l1_down contains 'stain' or l1_down contains 'laundry'
+                assign p_cls1 = 'p-laundry'
+              elsif l1_down contains 'water' or l1_down contains 'tap' or l1_down contains 'hard'
+                assign p_cls1 = 'p-tap'
+              elsif l1_down contains 'toilet' or l1_down contains 'germ' or l1_down contains 'kill'
+                assign p_cls1 = 'p-toilet'
+              elsif l1_down contains 'floor'
+                assign p_cls1 = 'p-floor'
+              elsif l1_down contains 'dish' or l1_down contains 'squeak'
+                assign p_cls1 = 'p-dish'
+              endif
+            -%}
+            <span class="pimg {{ p_cls1 }}" role="img" aria-label="{{ block_settings.item_1_label | default: 'Purelane Product' | escape }}"></span>
+          {%- endif -%}
+          {%- if block_settings.item_1_label != blank -%}
+            <span>{{ block_settings.item_1_label }}</span>
+          {%- elsif item1_prod != blank -%}
+            <span>{{ item1_prod.title | truncate: 20 }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+
+      {%- if has_item_2 -%}
+        <span class="purelane-plus plus" aria-hidden="true">+</span>
+        {%- assign item2_prod = block_settings.item_2_product -%}
+        <span class="purelane-stack-item it">
+          {%- if item2_prod != blank and item2_prod.featured_image != blank -%}
+            <img
+              src="{{ item2_prod.featured_image | image_url: width: 140 }}"
+              srcset="{{ item2_prod.featured_image | image_url: width: 70 }} 70w, {{ item2_prod.featured_image | image_url: width: 140 }} 140w"
+              sizes="70px"
+              alt="{{ item2_prod.featured_image.alt | default: block_settings.item_2_label | escape }}"
+              loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+              decoding="async"
+              width="70"
+              height="70"
+            >
+          {%- else -%}
+            {%- liquid
+              assign p_cls2 = 'p-dish'
+              assign l2_down = block_settings.item_2_label | downcase
+              if l2_down contains 'water' or l2_down contains 'tap' or l2_down contains 'scale' or l2_down contains 'melt'
+                assign p_cls2 = 'p-tap'
+              elsif l2_down contains 'germ' or l2_down contains 'kill' or l2_down contains 'floor'
+                assign p_cls2 = 'p-floor'
+              elsif l2_down contains 'toilet' or l2_down contains 'bowl'
+                assign p_cls2 = 'p-toilet'
+              elsif l2_down contains 'soften' or l2_down contains 'fresh' or l2_down contains 'hand'
+                assign p_cls2 = 'p-handwash'
+              elsif l2_down contains 'dish' or l2_down contains 'squeak'
+                assign p_cls2 = 'p-dish'
+              endif
+            -%}
+            <span class="pimg {{ p_cls2 }}" role="img" aria-label="{{ block_settings.item_2_label | default: 'Purelane Product' | escape }}"></span>
+          {%- endif -%}
+          {%- if block_settings.item_2_label != blank -%}
+            <span>{{ block_settings.item_2_label }}</span>
+          {%- elsif item2_prod != blank -%}
+            <span>{{ item2_prod.title | truncate: 20 }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+
+      {%- if has_item_3 -%}
+        <span class="purelane-plus plus" aria-hidden="true">+</span>
+        {%- assign item3_prod = block_settings.item_3_product -%}
+        <span class="purelane-stack-item it">
+          {%- if item3_prod != blank and item3_prod.featured_image != blank -%}
+            <img
+              src="{{ item3_prod.featured_image | image_url: width: 140 }}"
+              srcset="{{ item3_prod.featured_image | image_url: width: 70 }} 70w, {{ item3_prod.featured_image | image_url: width: 140 }} 140w"
+              sizes="70px"
+              alt="{{ item3_prod.featured_image.alt | default: block_settings.item_3_label | escape }}"
+              loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+              decoding="async"
+              width="70"
+              height="70"
+            >
+          {%- else -%}
+            {%- liquid
+              assign p_cls3 = 'p-tap'
+              assign l3_down = block_settings.item_3_label | downcase
+              if l3_down contains 'machine' or l3_down contains 'deep' or l3_down contains 'wm'
+                assign p_cls3 = 'p-wm'
+              elsif l3_down contains 'hand' or l3_down contains 'gentle' or l3_down contains 'hydrat'
+                assign p_cls3 = 'p-handwash'
+              elsif l3_down contains 'soap' or l3_down contains 'scum' or l3_down contains 'scrub' or l3_down contains 'eraser'
+                assign p_cls3 = 'p-eraser'
+              elsif l3_down contains 'water' or l3_down contains 'tap' or l3_down contains 'melt'
+                assign p_cls3 = 'p-tap'
+              endif
+            -%}
+            <span class="pimg {{ p_cls3 }}" role="img" aria-label="{{ block_settings.item_3_label | default: 'Purelane Product' | escape }}"></span>
+          {%- endif -%}
+          {%- if block_settings.item_3_label != blank -%}
+            <span>{{ block_settings.item_3_label }}</span>
+          {%- elsif item3_prod != blank -%}
+            <span>{{ item3_prod.title | truncate: 20 }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="purelane-combo-body body">
+    {%- if combo_title != blank -%}
+      <h3>
+        {%- if card_product != blank -%}
+          <a href="{{ card_product.url }}">{{ combo_title }}</a>
+        {%- else -%}
+          {{ combo_title }}
+        {%- endif -%}
+      </h3>
+    {%- endif -%}
+
+    {%- if block_settings.product_count_text != blank -%}
+      <div class="purelane-cnt cnt">{{ block_settings.product_count_text }}</div>
+    {%- endif -%}
+
+    {%- if block_settings.includes_text != blank -%}
+      <p class="purelane-inc inc">{{ block_settings.includes_text }}</p>
+    {%- endif -%}
+
+    <div class="purelane-prow prow">
+      {%- if card_product != blank -%}
+        <span class="visually-hidden">Price:</span>
+        <strong>{{ card_product.price | money }}</strong>
+        {%- if has_compare_at -%}
+          <span class="visually-hidden">Original price:</span>
+          <s>{{ card_product.compare_at_price | money }}</s>
+          <em>Save {{ discount_diff | money }}</em>
+        {%- endif -%}
+      {%- else -%}
+        {%- comment -%} Placeholder when no Shopify product is assigned in theme editor {%- endcomment -%}
+        <strong>—</strong>
+      {%- endif -%}
+    </div>
+
+    <div class="purelane-fine fine">Inclusive of all taxes · COD available</div>
+
+    {%- liquid
+      assign combo_tier_key = 'popular'
+      if block_settings.product_count_text contains '5' or combo_title contains 'Complete' or combo_title contains '5'
+        assign combo_tier_key = 'whole_home'
+      elsif block_settings.product_count_text contains '2' or combo_title contains 'Hard water' or combo_title contains '2'
+        assign combo_tier_key = 'starter'
+      endif
+
+      assign item_handles = ''
+      if block_settings.item_1_product != blank
+        assign item_handles = item_handles | append: block_settings.item_1_product.handle | append: ','
+      endif
+      if block_settings.item_2_product != blank
+        assign item_handles = item_handles | append: block_settings.item_2_product.handle | append: ','
+      endif
+      if block_settings.item_3_product != blank
+        assign item_handles = item_handles | append: block_settings.item_3_product.handle | append: ','
+      endif
+
+      if item_handles == ''
+        if combo_title contains 'Kitchen'
+          assign item_handles = 'kitchen-cleaner-foaming,tap-cleaner-limescale-remover,floor-cleaner-concentrate'
+        elsif combo_title contains 'Laundry'
+          assign item_handles = 'washing-machine-cleaner-descaler,floor-cleaner-concentrate,tap-cleaner-limescale-remover'
+        elsif combo_title contains 'Complete'
+          assign item_handles = 'kitchen-cleaner-foaming,floor-cleaner-concentrate,tap-cleaner-limescale-remover,washing-machine-cleaner-descaler,copper-bronze-brass-cleaner'
+        elsif combo_title contains 'Bathroom'
+          assign item_handles = 'tap-cleaner-limescale-remover,kitchen-cleaner-foaming,floor-cleaner-concentrate'
+        elsif combo_title contains 'Hard water'
+          assign item_handles = 'tap-cleaner-limescale-remover,floor-cleaner-concentrate'
+        endif
+      endif
+    -%}
+
+    <button
+      type="button"
+      class="purelane-btn {% if is_featured %}purelane-btn-primary btn-primary{% else %}purelane-btn-ghost btn-ghost{% endif %} purelane-combo-trigger"
+      data-combo-tier="{{ combo_tier_key }}"
+      data-combo-handles="{{ item_handles }}"
+      data-combo-title="{{ combo_title | escape }}"
+      aria-label="{{ block_settings.cta_label | default: 'Shop bundle' }} - {{ combo_title | escape }}"
+    >
+      <span>{{ block_settings.cta_label | default: 'Shop bundle' }}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13m-5-6 6 6-6 6"/>
+      </svg>
+    </button>
+  </div>
+</article>
