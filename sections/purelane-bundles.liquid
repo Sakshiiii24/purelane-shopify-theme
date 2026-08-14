@@ -1,0 +1,230 @@
+{%- comment -%}
+  Purelane Bundles Section
+  Authoritative Implementation for Troopod Shopify Assignment (Milestone 5)
+{%- endcomment -%}
+
+<section
+  id="bundles"
+  class="purelane-section purelane-bundles-section sec"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-bundles"
+>
+  <div class="purelane-wrap wrap">
+    <div class="purelane-glass purelane-sec-pad glass sec-pad purelane-rv rv" style="margin-bottom:16px">
+      <div class="purelane-panel-head panel-head" style="margin-bottom:0">
+        {%- if section.settings.kicker != blank -%}
+          <span class="purelane-kicker kicker">{{ section.settings.kicker }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="purelane-d2 d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.lede != blank -%}
+          <p class="purelane-lede lede" style="margin:0 auto">{{ section.settings.lede }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="purelane-tiers tiers">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'bundle' -%}
+              {% render 'purelane-bundle-card', card_product: block.settings.bundle_product, block: block, lazy_load: true %}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <div class="purelane-shop-empty-state">
+        <p class="purelane-empty-notice">
+          Add bundle blocks in the Theme Editor to populate the Bundles section.
+        </p>
+      </div>
+    {%- else -%}
+      <div class="purelane-shop-empty-state">
+        <p class="purelane-empty-notice">
+          No bundle tiers currently available.
+        </p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Bundles",
+  "tag": "section",
+  "class": "purelane-bundles-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker / Subheading",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "One box. Every room."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Lede Copy",
+      "default": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle Tier",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tier Badge Tag",
+          "default": "Starter"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_popular",
+          "label": "Highlight as Most Popular Tier",
+          "default": false
+        },
+        {
+          "type": "product",
+          "id": "bundle_product",
+          "label": "Shopify Bundle Product"
+        },
+        {
+          "type": "text",
+          "id": "qty_text",
+          "label": "Quantity Header",
+          "default": "2 Products"
+        },
+        {
+          "type": "text",
+          "id": "per_product_note",
+          "label": "Per Product Rate Note",
+          "default": "Flat ₹174 per product"
+        },
+        {
+          "type": "text",
+          "id": "bullet_1",
+          "label": "Bullet Point 1",
+          "default": "Pick any two products"
+        },
+        {
+          "type": "text",
+          "id": "bullet_2",
+          "label": "Bullet Point 2",
+          "default": "Free shipping across India"
+        },
+        {
+          "type": "text",
+          "id": "bullet_3",
+          "label": "Bullet Point 3"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA Button Label",
+          "default": "Build this box"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "CTA Button Link (if product unlinked)"
+        },
+        {
+          "type": "product",
+          "id": "item_1_product",
+          "label": "Tier Image Item 1"
+        },
+        {
+          "type": "product",
+          "id": "item_2_product",
+          "label": "Tier Image Item 2"
+        },
+        {
+          "type": "product",
+          "id": "item_3_product",
+          "label": "Tier Image Item 3"
+        },
+        {
+          "type": "product",
+          "id": "item_4_product",
+          "label": "Tier Image Item 4"
+        },
+        {
+          "type": "product",
+          "id": "item_5_product",
+          "label": "Tier Image Item 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_1_image",
+          "label": "Custom Image Item 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_2_image",
+          "label": "Custom Image Item 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_3_image",
+          "label": "Custom Image Item 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Bundles",
+      "blocks": [
+        {
+          "type": "bundle",
+          "settings": {
+            "tag": "Starter",
+            "is_popular": false,
+            "qty_text": "2 Products",
+            "per_product_note": "Flat ₹174 per product",
+            "bullet_1": "Pick any two products",
+            "bullet_2": "Free shipping across India",
+            "cta_label": "Build this box"
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "tag": "Most popular",
+            "is_popular": true,
+            "qty_text": "3 Products",
+            "per_product_note": "Flat ₹166 per product",
+            "bullet_1": "Pick any three products",
+            "bullet_2": "Covers kitchen and laundry",
+            "bullet_3": "Free shipping across India",
+            "cta_label": "Build this box"
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "tag": "Whole home",
+            "is_popular": false,
+            "qty_text": "5 Products",
+            "per_product_note": "Flat ₹160 per product",
+            "bullet_1": "Pick any five products",
+            "bullet_2": "Every room in one order",
+            "bullet_3": "Free shipping across India",
+            "cta_label": "Build this box"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

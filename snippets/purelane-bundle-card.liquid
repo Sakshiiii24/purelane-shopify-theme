@@ -1,0 +1,287 @@
+{% comment %}
+  Purelane Reusable Bundle Card Snippet
+  Authoritative Implementation for Troopod Shopify Assignment (Milestone 5)
+
+  Accepts:
+  - card_product: {Object} Main Product Liquid object for the bundle (optional, driven by block.settings.bundle_product)
+  - block: {Object} Theme Editor block object containing merchant settings
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true
+{% endcomment %}
+
+{%- liquid
+  assign block_settings = block.settings
+  assign main_product = card_product
+  if main_product == blank and block_settings.bundle_product != blank
+    assign main_product = block_settings.bundle_product
+  endif
+
+  assign is_popular = block_settings.is_popular | default: false
+  assign tag_text = block_settings.tag
+  if tag_text == blank
+    if is_popular
+      assign tag_text = 'Most popular'
+    else
+      assign tag_text = 'Bundle'
+    endif
+  endif
+
+  assign is_available = true
+  assign has_compare_at = false
+  assign price_formatted = ''
+  assign compare_price_formatted = ''
+  assign variant_id = ''
+
+  if main_product != blank
+    assign is_available = main_product.available
+    assign price_formatted = main_product.price | money
+    if main_product.compare_at_price > main_product.price
+      assign has_compare_at = true
+      assign compare_price_formatted = main_product.compare_at_price | money
+    endif
+    if main_product.selected_or_first_available_variant != blank
+      assign variant_id = main_product.selected_or_first_available_variant.id
+    endif
+  endif
+
+  assign cta_text = block_settings.cta_label | default: 'Build this box'
+
+  comment
+    Determine item count for tierpix layout styling (.five)
+  endcomment
+  assign item_count = 0
+  if block_settings.item_1_product != blank or block_settings.item_1_image != blank
+    assign item_count = item_count | plus: 1
+  endif
+  if block_settings.item_2_product != blank or block_settings.item_2_image != blank
+    assign item_count = item_count | plus: 1
+  endif
+  if block_settings.item_3_product != blank or block_settings.item_3_image != blank
+    assign item_count = item_count | plus: 1
+  endif
+  if block_settings.item_4_product != blank or block_settings.item_4_image != blank
+    assign item_count = item_count | plus: 1
+  endif
+  if block_settings.item_5_product != blank or block_settings.item_5_image != blank
+    assign item_count = item_count | plus: 1
+  endif
+
+  if item_count == 0
+    if block_settings.qty_text contains '5'
+      assign item_count = 5
+    elsif block_settings.qty_text contains '2'
+      assign item_count = 2
+    else
+      assign item_count = 3
+    endif
+  endif
+-%}
+
+<article
+  class="purelane-glass purelane-tier glass tier {% if is_popular %}best{% endif %} purelane-rv rv"
+  {{ block.shopify_attributes }}
+>
+  {%- if tag_text != blank -%}
+    <span class="purelane-tag tag">{{ tag_text }}</span>
+  {%- endif -%}
+
+  {%- comment -%} Product Thumbnail Row (.tierpix) {%- endcomment -%}
+  <div class="purelane-tierpix tierpix {% if item_count >= 5 %}five{% endif %}" aria-hidden="true">
+    {%- if block_settings.item_1_product != blank or block_settings.item_1_image != blank -%}
+      {%- assign item1_img = block_settings.item_1_image | default: block_settings.item_1_product.featured_image -%}
+      {%- if item1_img != blank -%}
+        <img
+          src="{{ item1_img | image_url: width: 140 }}"
+          srcset="{{ item1_img | image_url: width: 70 }} 70w, {{ item1_img | image_url: width: 140 }} 140w"
+          sizes="70px"
+          alt="{{ item1_img.alt | default: 'Bundle item 1' | escape }}"
+          loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+          decoding="async"
+          width="70"
+          height="70"
+          class="purelane-pimg pimg"
+        >
+      {%- endif -%}
+      {%- if block_settings.item_2_product != blank or block_settings.item_2_image != blank -%}
+        {%- assign item2_img = block_settings.item_2_image | default: block_settings.item_2_product.featured_image -%}
+        {%- if item2_img != blank -%}
+          <img
+            src="{{ item2_img | image_url: width: 140 }}"
+            srcset="{{ item2_img | image_url: width: 70 }} 70w, {{ item2_img | image_url: width: 140 }} 140w"
+            sizes="70px"
+            alt="{{ item2_img.alt | default: 'Bundle item 2' | escape }}"
+            loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+            decoding="async"
+            width="70"
+            height="70"
+            class="purelane-pimg pimg"
+          >
+        {%- endif -%}
+      {%- endif -%}
+      {%- if block_settings.item_3_product != blank or block_settings.item_3_image != blank -%}
+        {%- assign item3_img = block_settings.item_3_image | default: block_settings.item_3_product.featured_image -%}
+        {%- if item3_img != blank -%}
+          <img
+            src="{{ item3_img | image_url: width: 140 }}"
+            srcset="{{ item3_img | image_url: width: 70 }} 70w, {{ item3_img | image_url: width: 140 }} 140w"
+            sizes="70px"
+            alt="{{ item3_img.alt | default: 'Bundle item 3' | escape }}"
+            loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+            decoding="async"
+            width="70"
+            height="70"
+            class="purelane-pimg pimg"
+          >
+        {%- endif -%}
+      {%- endif -%}
+      {%- if block_settings.item_4_product != blank or block_settings.item_4_image != blank -%}
+        {%- assign item4_img = block_settings.item_4_image | default: block_settings.item_4_product.featured_image -%}
+        {%- if item4_img != blank -%}
+          <img
+            src="{{ item4_img | image_url: width: 140 }}"
+            srcset="{{ item4_img | image_url: width: 70 }} 70w, {{ item4_img | image_url: width: 140 }} 140w"
+            sizes="70px"
+            alt="{{ item4_img.alt | default: 'Bundle item 4' | escape }}"
+            loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+            decoding="async"
+            width="70"
+            height="70"
+            class="purelane-pimg pimg"
+          >
+        {%- endif -%}
+      {%- endif -%}
+      {%- if block_settings.item_5_product != blank or block_settings.item_5_image != blank -%}
+        {%- assign item5_img = block_settings.item_5_image | default: block_settings.item_5_product.featured_image -%}
+        {%- if item5_img != blank -%}
+          <img
+            src="{{ item5_img | image_url: width: 140 }}"
+            srcset="{{ item5_img | image_url: width: 70 }} 70w, {{ item5_img | image_url: width: 140 }} 140w"
+            sizes="70px"
+            alt="{{ item5_img.alt | default: 'Bundle item 5' | escape }}"
+            loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+            decoding="async"
+            width="70"
+            height="70"
+            class="purelane-pimg pimg"
+          >
+        {%- endif -%}
+      {%- endif -%}
+    {%- elsif main_product != blank and main_product.featured_image != blank -%}
+      <img
+        src="{{ main_product.featured_image | image_url: width: 140 }}"
+        srcset="{{ main_product.featured_image | image_url: width: 70 }} 70w, {{ main_product.featured_image | image_url: width: 140 }} 140w"
+        sizes="70px"
+        alt="{{ main_product.featured_image.alt | default: main_product.title | escape }}"
+        loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+        decoding="async"
+        width="70"
+        height="70"
+        class="purelane-pimg pimg"
+      >
+    {%- else -%}
+      {%- comment -%} High-Fidelity Prototype Tier Bottle Compositions {%- endcomment -%}
+      {%- if item_count == 2 or block_settings.qty_text contains '2' -%}
+        <span class="pimg p-combo2" role="img" aria-label="Purelane 2-product starter bundle pack"></span>
+      {%- elsif item_count == 5 or block_settings.qty_text contains '5' -%}
+        <span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span>
+        <span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span>
+        <span class="pimg p-floor" role="img" aria-label="Purelane natural herbal floor cleaner"></span>
+        <span class="pimg p-toilet" role="img" aria-label="Purelane non-toxic toilet cleaner"></span>
+        <span class="pimg p-laundry" role="img" aria-label="Purelane non-toxic laundry detergent"></span>
+      {%- else -%}
+        <span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span>
+        <span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span>
+        <span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel"></span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Quantity Header {%- endcomment -%}
+  {%- if block_settings.qty_text != blank -%}
+    <div class="purelane-qty qty">
+      {%- assign qty_parts = block_settings.qty_text | split: ' ' -%}
+      {{ qty_parts[0] }}
+      {%- if qty_parts.size > 1 -%}
+        <small>{{ qty_parts | slice: 1, 10 | join: ' ' }}</small>
+      {%- else -%}
+        <small>Products</small>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Authoritative Price & Compare-at Price (Only when Shopify product bound) {%- endcomment -%}
+  {%- if main_product != blank and price_formatted != blank -%}
+    <div class="purelane-price price">
+      <span class="visually-hidden">Price:</span>
+      {{ price_formatted }}
+      {%- if has_compare_at and compare_price_formatted != blank -%}
+        <span class="visually-hidden">Original price:</span>
+        <s>{{ compare_price_formatted }}</s>
+      {%- endif -%}
+    </div>
+  {%- elsif request.design_mode -%}
+    <div class="purelane-price-unlinked" style="font-size:11px; color:var(--paper-3); margin:12px 0 6px; font-style:italic;">
+      Select product in Theme Editor
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Unit rate note {%- endcomment -%}
+  {%- if block_settings.per_product_note != blank -%}
+    <p class="purelane-body-s body-s" style="font-size:12px; margin:0 0 12px;">{{ block_settings.per_product_note }}</p>
+  {%- endif -%}
+
+  {%- comment -%} Benefit Bullet Points {%- endcomment -%}
+  {%- if block_settings.bullet_1 != blank or block_settings.bullet_2 != blank or block_settings.bullet_3 != blank -%}
+    <ul>
+      {%- if block_settings.bullet_1 != blank -%}
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 13 4 4L19 7"/>
+          </svg>
+          <span>{{ block_settings.bullet_1 }}</span>
+        </li>
+      {%- endif -%}
+
+      {%- if block_settings.bullet_2 != blank -%}
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 13 4 4L19 7"/>
+          </svg>
+          <span>{{ block_settings.bullet_2 }}</span>
+        </li>
+      {%- endif -%}
+
+      {%- if block_settings.bullet_3 != blank -%}
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 13 4 4L19 7"/>
+          </svg>
+          <span>{{ block_settings.bullet_3 }}</span>
+        </li>
+      {%- endif -%}
+    </ul>
+  {%- endif -%}
+
+  {%- comment -%} CTA Button / Bundle Picker Integration {%- endcomment -%}
+  {%- liquid
+    assign tier_key = 'popular'
+    if block_settings.qty_text contains '5' or block_settings.tag contains 'Whole'
+      assign tier_key = 'whole_home'
+    elsif block_settings.qty_text contains '2' or block_settings.tag contains 'Starter'
+      assign tier_key = 'starter'
+    endif
+  -%}
+
+  <button
+    type="button"
+    class="purelane-btn {% if is_popular %}purelane-btn-primary btn-primary{% else %}purelane-btn-ghost btn-ghost{% endif %} btn purelane-bundle-trigger"
+    data-bundle-tier="{{ tier_key }}"
+    aria-label="{{ cta_text }} - {{ block_settings.qty_text | default: 'Bundle' | escape }}"
+  >
+    <span>{{ cta_text }}</span>
+    {%- if is_popular -%}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13m-5-6 6 6-6 6"/>
+      </svg>
+    {%- endif -%}
+  </button>
+</article>

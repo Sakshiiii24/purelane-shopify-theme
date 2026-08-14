@@ -1,0 +1,245 @@
+{% comment %}
+  Purelane Bundle Picker Modal Snippet
+  Interactive bundle builder supporting Starter (2), Most Popular (3), and Whole Home (5) tiers.
+{% endcomment %}
+
+<div
+  id="PurelaneBundlePicker"
+  class="purelane-bp-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="PurelaneBpTitle"
+  hidden
+>
+  <div class="purelane-bp-backdrop" data-bp-close></div>
+
+  <div class="purelane-bp-dialog purelane-glass">
+    {%- comment -%} Header {%- endcomment -%}
+    <div class="purelane-bp-header">
+      <div class="purelane-bp-header-text">
+        <span class="purelane-kicker kicker">Build your bundle</span>
+        <h3 id="PurelaneBpTitle" class="purelane-d3 d3" style="margin-top:6px">One box. Every room.</h3>
+      </div>
+      <button
+        type="button"
+        class="purelane-bp-close-btn"
+        data-bp-close
+        aria-label="Close bundle builder"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    {%- comment -%} Tier Tabs {%- endcomment -%}
+    <div class="purelane-bp-tiers" role="tablist" aria-label="Bundle tier selection">
+      <button
+        type="button"
+        class="purelane-bp-tier-tab"
+        role="tab"
+        aria-selected="false"
+        data-tier-key="starter"
+        data-tier-count="2"
+        data-tier-price="348"
+        data-tier-normal="400"
+        data-tier-savings="52"
+        data-tier-rate="174"
+        data-tier-name="Starter Box (2 Pack)"
+      >
+        <span class="purelane-bp-tab-tag">Starter</span>
+        <strong class="purelane-bp-tab-count">2 Products</strong>
+        <span class="purelane-bp-tab-price">₹348 <s>₹400</s></span>
+        <small class="purelane-bp-tab-save">Save ₹52</small>
+      </button>
+
+      <button
+        type="button"
+        class="purelane-bp-tier-tab is-active"
+        role="tab"
+        aria-selected="true"
+        data-tier-key="popular"
+        data-tier-count="3"
+        data-tier-price="498"
+        data-tier-normal="600"
+        data-tier-savings="102"
+        data-tier-rate="166"
+        data-tier-name="Most Popular Box (3 Pack)"
+      >
+        <span class="purelane-bp-tab-tag is-badge">Most popular</span>
+        <strong class="purelane-bp-tab-count">3 Products</strong>
+        <span class="purelane-bp-tab-price">₹498 <s>₹600</s></span>
+        <small class="purelane-bp-tab-save">Save ₹102</small>
+      </button>
+
+      <button
+        type="button"
+        class="purelane-bp-tier-tab"
+        role="tab"
+        aria-selected="false"
+        data-tier-key="whole_home"
+        data-tier-count="5"
+        data-tier-price="800"
+        data-tier-normal="1000"
+        data-tier-savings="200"
+        data-tier-rate="160"
+        data-tier-name="Whole Home Box (5 Pack)"
+      >
+        <span class="purelane-bp-tab-tag">Whole home</span>
+        <strong class="purelane-bp-tab-count">5 Products</strong>
+        <span class="purelane-bp-tab-price">₹800 <s>₹1,000</s></span>
+        <small class="purelane-bp-tab-save">Save ₹200</small>
+      </button>
+    </div>
+
+    {%- comment -%} Selected Slots Tray {%- endcomment -%}
+    <div class="purelane-bp-tray-wrap">
+      <div class="purelane-bp-tray-status">
+        <span id="PurelaneBpCountLabel" class="purelane-bp-count-label">0 of 3 selected</span>
+        <span id="PurelaneBpHotTip" class="purelane-bp-hottip">Select 3 products to complete your box</span>
+      </div>
+      <div id="PurelaneBpSlots" class="purelane-bp-slots" aria-live="polite">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    {%- comment -%} Products Selection Grid {%- endcomment -%}
+    <div class="purelane-bp-body">
+      <div class="purelane-bp-catalog-header">
+        <h4 class="purelane-bp-catalog-title">Choose your products</h4>
+        <span class="purelane-bp-catalog-note">Tap any product to add or remove it from your box</span>
+      </div>
+
+      <div id="PurelaneBpGrid" class="purelane-bp-grid">
+        {%- assign all_prods = collections.all.products -%}
+        {%- if all_prods.size == 0 -%}
+          {%- assign all_prods = collections.frontpage.products -%}
+        {%- endif -%}
+
+        {%- for prod in all_prods limit: 12 -%}
+          {%- liquid
+            assign is_sold_out = false
+            if prod.available == false
+              assign is_sold_out = true
+            endif
+
+            assign p_asset_img = blank
+            if prod.tags contains 'no-image-test'
+              assign p_asset_img = blank
+            elsif prod.handle contains 'copper' or prod.handle contains 'brass' or prod.handle contains 'bronze'
+              assign p_asset_img = 'purelane-copper-cleaner.jpg'
+            elsif prod.handle contains 'floor-cleaner'
+              assign p_asset_img = 'purelane-floor-cleaner.jpg'
+            elsif prod.handle contains 'disinfectant' or prod.handle contains 'ultra-concentrated'
+              assign p_asset_img = 'purelane-disinfectant-spray.jpg'
+            elsif prod.handle contains 'washing' or prod.handle contains 'descaler'
+              assign p_asset_img = 'purelane-washing-machine-cleaner.jpg'
+            elsif prod.handle contains 'tap-cleaner' or prod.handle contains 'glass'
+              assign p_asset_img = 'purelane-tap-cleaner.jpg'
+            elsif prod.handle contains 'kitchen-cleaner'
+              assign p_asset_img = 'purelane-kitchen-cleaner.jpg'
+            endif
+          -%}
+
+          <div
+            class="purelane-bp-card {% if is_sold_out %}is-sold-out{% endif %}"
+            data-product-id="{{ prod.id }}"
+            data-variant-id="{{ prod.selected_or_first_available_variant.id }}"
+            data-handle="{{ prod.handle }}"
+            data-title="{{ prod.title | escape }}"
+            data-available="{{ prod.available }}"
+            data-price="{{ prod.price }}"
+            data-image="{% if p_asset_img != blank %}{{ p_asset_img | asset_url }}{% elsif prod.featured_image %}{{ prod.featured_image | image_url: width: 140 }}{% endif %}"
+          >
+            <div class="purelane-bp-card-shot">
+              {%- if p_asset_img != blank -%}
+                <img
+                  src="{{ p_asset_img | asset_url }}"
+                  alt="{{ prod.title | escape }}"
+                  loading="lazy"
+                  width="70"
+                  height="70"
+                  class="purelane-bp-thumb"
+                >
+              {%- elsif prod.tags contains 'no-image-test' -%}
+                <div class="purelane-hp-fallback" style="width:60px; height:60px; border-radius:6px;" role="img" aria-label="{{ prod.title | escape }}">
+                  <svg viewBox="0 0 130 200" width="35" height="55" aria-hidden="true">
+                    <rect x="31" y="80" width="66" height="80" rx="6" fill="#FFFDF8" opacity=".92"/>
+                    <text x="64" y="125" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="800" fill="#242321">PL</text>
+                  </svg>
+                </div>
+              {%- elsif prod.featured_image -%}
+                <img
+                  src="{{ prod.featured_image | image_url: width: 140 }}"
+                  alt="{{ prod.featured_image.alt | default: prod.title | escape }}"
+                  loading="lazy"
+                  width="70"
+                  height="70"
+                  class="purelane-bp-thumb"
+                >
+              {%- else -%}
+                <div class="purelane-hp-fallback" style="width:60px; height:60px; border-radius:6px;" role="img" aria-label="{{ prod.title | escape }}">
+                  <svg viewBox="0 0 130 200" width="35" height="55" aria-hidden="true">
+                    <rect x="31" y="80" width="66" height="80" rx="6" fill="#FFFDF8" opacity=".92"/>
+                    <text x="64" y="125" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="800" fill="#242321">PL</text>
+                  </svg>
+                </div>
+              {%- endif -%}
+
+              {%- if is_sold_out -%}
+                <span class="purelane-bp-sold-tag">Sold out</span>
+              {%- endif -%}
+            </div>
+
+            <div class="purelane-bp-card-info">
+              <h5 class="purelane-bp-card-name">{{ prod.title }}</h5>
+              <div class="purelane-bp-card-price">
+                <span>{{ prod.price | money }}</span>
+              </div>
+            </div>
+
+            <div class="purelane-bp-card-action">
+              {%- if is_sold_out -%}
+                <button type="button" class="purelane-btn purelane-btn-sm purelane-btn-disabled" disabled="disabled">
+                  Sold out
+                </button>
+              {%- else -%}
+                <button
+                  type="button"
+                  class="purelane-bp-select-btn purelane-btn purelane-btn-ghost purelane-btn-sm"
+                  aria-label="Add {{ prod.title | escape }} to bundle"
+                >
+                  <span class="purelane-bp-btn-add">+ Add</span>
+                  <span class="purelane-bp-btn-selected">✓ Added</span>
+                </button>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} Sticky Modal Footer {%- endcomment -%}
+    <div class="purelane-bp-footer">
+      <div class="purelane-bp-footer-pricing">
+        <div class="purelane-bp-price-row">
+          <span class="purelane-bp-price-main" id="PurelaneBpPriceVal">₹498</span>
+          <s class="purelane-bp-price-old" id="PurelaneBpOldVal">₹600</s>
+          <span class="purelane-bp-savings-pill" id="PurelaneBpSavingsPill">Save ₹102</span>
+        </div>
+        <div class="purelane-bp-rate-sub" id="PurelaneBpRateSub">Flat ₹166 per product · Free shipping</div>
+      </div>
+
+      <button
+        type="button"
+        id="PurelaneBpSubmitBtn"
+        class="purelane-btn purelane-btn-primary btn-primary purelane-bp-submit"
+        disabled="disabled"
+      >
+        <span id="PurelaneBpSubmitText">Select 3 products to continue</span>
+        {%- render 'loading-spinner' -%}
+      </button>
+    </div>
+  </div>
+</div>
