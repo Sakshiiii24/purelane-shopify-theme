@@ -1,0 +1,69 @@
+{% comment %}
+  Purelane Review Card Snippet
+  Renders an individual testimonial card.
+
+  Accepts:
+  - block: {Object} Theme Editor block object
+  - title: {String} Review headline
+  - quote: {String} Review body text
+  - reviewer_name: {String} Reviewer name
+  - product_tag: {String} Purchased product name / tag
+  - rating: {Number} Rating score 1-5 (default: 5)
+  - avatar_image: {Image} Optional reviewer avatar image
+  - aria_hidden: {Boolean} Whether card is hidden from screen readers (for marquee loop)
+{% endcomment %}
+
+{%- assign card_title = title | default: block.settings.title | escape -%}
+{%- assign card_quote = quote | default: block.settings.quote | escape -%}
+{%- assign card_reviewer = reviewer_name | default: block.settings.reviewer_name | escape -%}
+{%- assign card_tag = product_tag | default: block.settings.product_tag | escape -%}
+{%- assign card_rating = rating | default: block.settings.rating | default: 5 | plus: 0 -%}
+{%- assign card_avatar = avatar_image | default: block.settings.avatar_image -%}
+
+<article
+  class="glass-2 purelane-rcard rcard{% if aria_hidden %} purelane-marquee-dup{% endif %}"
+  {% if block %} {{ block.shopify_attributes }}{% endif %}
+  {% if aria_hidden %} aria-hidden="true" tabindex="-1"{% endif %}
+>
+  <div class="st">
+    <span aria-hidden="true">
+      {%- for i in (1..5) -%}
+        {%- if i <= card_rating -%}★{%- else -%}☆{%- endif -%}
+      {%- endfor -%}
+    </span>
+    <span class="visually-hidden">{{ card_rating }} out of 5 stars</span>
+  </div>
+
+  {% if card_title != blank %}
+    <h5>{{ card_title }}</h5>
+  {% endif %}
+
+  {% if card_quote != blank %}
+    <p>{{ card_quote }}</p>
+  {% endif %}
+
+  <div class="who">
+    {% if card_avatar != blank %}
+      {{ card_avatar | image_url: width: 48 | image_tag:
+        loading: 'lazy',
+        decoding: 'async',
+        class: 'purelane-reviewer-avatar',
+        width: 24,
+        height: 24,
+        alt: ''
+      }}
+    {% else %}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 13 4 4L19 7"/>
+      </svg>
+    {% endif %}
+
+    {% if card_reviewer != blank %}
+      <b>{{ card_reviewer }}</b>
+    {% endif %}
+
+    {% if card_tag != blank %}
+      <span>&middot; {{ card_tag }}</span>
+    {% endif %}
+  </div>
+</article>
