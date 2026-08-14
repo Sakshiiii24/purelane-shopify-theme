@@ -1,0 +1,293 @@
+{
+  "sections": {
+    "purelane_hero": {
+      "type": "purelane-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "label": "Single bottle",
+            "custom_price": "₹200",
+            "custom_compare_price": "₹299",
+            "custom_savings": "33% off"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "label": "Any 2 products",
+            "custom_price": "₹349",
+            "custom_compare_price": "₹598",
+            "custom_savings": "Save ₹249"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "label": "Any 3 products",
+            "custom_price": "₹499",
+            "custom_compare_price": "₹897",
+            "custom_savings": "Save ₹398"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "heading_line_1": "Clean",
+        "heading_line_2": "That",
+        "heading_highlight": "Lasts",
+        "lede_text": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "primary_cta_label": "Shop now",
+        "primary_cta_link": "#shop",
+        "secondary_cta_label": "How it works",
+        "secondary_cta_link": "#how",
+        "badge_1_text": "Plant<br>powered",
+        "badge_1_short": "Plant powered",
+        "badge_2_text": "Safe for<br>kids & pets",
+        "badge_2_short": "Kids & pet safe",
+        "badge_3_text": "Zero harsh<br>chemicals",
+        "badge_3_short": "Zero harsh chem",
+        "autorotate": true,
+        "autorotate_speed": 3800
+      }
+    },
+    "purelane_shop": {
+      "type": "purelane-shop",
+      "settings": {
+        "kicker": "Bestsellers",
+        "heading": "Loved by 30,000 homes",
+        "collection": "all",
+        "products_to_show": 8
+      }
+    },
+    "purelane_combos": {
+      "type": "purelane-combos",
+      "blocks": {
+        "combo_1": {
+          "type": "combo",
+          "settings": {
+            "title": "Kitchen essentials",
+            "custom_badge": "Most popular",
+            "save_badge_text": "",
+            "product_count_text": "3 products",
+            "includes_text": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.",
+            "is_featured": false,
+            "item_1_label": "Cuts grease instantly",
+            "item_2_label": "Squeaky clean dishes",
+            "item_3_label": "Melts hard water stains",
+            "cta_label": "Shop bundle"
+          }
+        },
+        "combo_2": {
+          "type": "combo",
+          "settings": {
+            "title": "Laundry care bundle",
+            "custom_badge": "",
+            "save_badge_text": "",
+            "product_count_text": "3 products",
+            "includes_text": "Includes: Laundry Detergent, Fabric Conditioner & Machine Cleaner Powder. Softer, fresher wash, all in one box.",
+            "is_featured": false,
+            "item_1_label": "Removes tough stains & odour",
+            "item_2_label": "Softens & freshens every wash",
+            "item_3_label": "Deep-cleans your machine",
+            "cta_label": "Shop bundle"
+          }
+        },
+        "combo_3": {
+          "type": "combo",
+          "settings": {
+            "title": "Complete home bundle",
+            "custom_badge": "Best value",
+            "save_badge_text": "Biggest saving",
+            "product_count_text": "5 products",
+            "includes_text": "Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner & Handwash. Our biggest saving box.",
+            "is_featured": true,
+            "item_1_label": "Cuts grease instantly",
+            "item_2_label": "Kills 99.9% germs",
+            "item_3_label": "Gentle hydration for hands",
+            "cta_label": "Shop bundle"
+          }
+        },
+        "combo_4": {
+          "type": "combo",
+          "settings": {
+            "title": "Bathroom deep clean",
+            "custom_badge": "",
+            "save_badge_text": "",
+            "product_count_text": "3 products",
+            "includes_text": "Includes: Toilet Cleaner, Tap Cleaner & Magic Eraser. A complete bathroom refresh in one box.",
+            "is_featured": false,
+            "item_1_label": "Kills 99.9% germs",
+            "item_2_label": "Melts hard water stains",
+            "item_3_label": "Scrubs away soap scum",
+            "cta_label": "Shop bundle"
+          }
+        },
+        "combo_5": {
+          "type": "combo",
+          "settings": {
+            "title": "Hard water solution kit",
+            "custom_badge": "",
+            "save_badge_text": "",
+            "product_count_text": "2 products",
+            "includes_text": "Includes: Tap Cleaner & Toilet Cleaner. A quick, focused fix for hard water stains across the home.",
+            "is_featured": false,
+            "item_1_label": "Melts hard water stains",
+            "item_2_label": "Fights limescale in the bowl",
+            "cta_label": "Shop bundle"
+          }
+        }
+      },
+      "block_order": [
+        "combo_1",
+        "combo_2",
+        "combo_3",
+        "combo_4",
+        "combo_5"
+      ],
+      "settings": {
+        "kicker": "Pre-built to save you money",
+        "heading": "Best selling combos",
+        "lede": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own.",
+        "rail_note": "Tapping \"Shop bundle\" opens the bundle picker with these products already added. You can still swap anything before you pay."
+      }
+    },
+    "purelane_bundles": {
+      "type": "purelane-bundles",
+      "blocks": {
+        "bundle_starter": {
+          "type": "bundle",
+          "settings": {
+            "tag": "Starter",
+            "is_popular": false,
+            "qty_text": "2 Products",
+            "per_product_note": "Flat ₹174 per product",
+            "bullet_1": "Pick any two products",
+            "bullet_2": "Free shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "#shop"
+          }
+        },
+        "bundle_popular": {
+          "type": "bundle",
+          "settings": {
+            "tag": "Most popular",
+            "is_popular": true,
+            "qty_text": "3 Products",
+            "per_product_note": "Flat ₹166 per product",
+            "bullet_1": "Pick any three products",
+            "bullet_2": "Covers kitchen and laundry",
+            "bullet_3": "Free shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "#shop"
+          }
+        },
+        "bundle_whole_home": {
+          "type": "bundle",
+          "settings": {
+            "tag": "Whole home",
+            "is_popular": false,
+            "qty_text": "5 Products",
+            "per_product_note": "Flat ₹160 per product",
+            "bullet_1": "Pick any five products",
+            "bullet_2": "Every room in one order",
+            "bullet_3": "Free shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "#shop"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_starter",
+        "bundle_popular",
+        "bundle_whole_home"
+      ],
+      "settings": {
+        "kicker": "Build your bundle",
+        "heading": "One box. Every room.",
+        "lede": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+      }
+    },
+    "purelane_reviews": {
+      "type": "purelane-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Works like a charm",
+            "quote": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "reviewer_name": "Anita",
+            "product_tag": "Laundry detergent"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best dishwash ever",
+            "quote": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "reviewer_name": "Priya",
+            "product_tag": "Dishwash gel"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Great product, great packaging",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "reviewer_name": "Sunita",
+            "product_tag": "Liquid handwash"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Dog friendly",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "reviewer_name": "Rohit S.",
+            "product_tag": "Floor cleaner"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Sparkling taps again",
+            "quote": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "reviewer_name": "Verified buyer",
+            "product_tag": "Tap cleaner"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {
+        "show_header": true,
+        "kicker": "That's what they said",
+        "rating_value": "4.8",
+        "rating_count_text": "8,000+ reviews",
+        "social_proof_text": "12 lakh+ homes",
+        "rail_aria_label": "Customer reviews"
+      }
+    }
+  },
+  "order": [
+    "purelane_hero",
+    "purelane_shop",
+    "purelane_combos",
+    "purelane_bundles",
+    "purelane_reviews"
+  ]
+}
