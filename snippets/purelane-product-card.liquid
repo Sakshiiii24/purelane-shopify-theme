@@ -1,0 +1,213 @@
+{% comment %}
+  Purelane Reusable Product Card Snippet
+  Accepts:
+  - card_product: {Object} Product Liquid object (required)
+  - custom_badge: {String} Optional badge pill text (e.g. 'Best seller', 'Top rated', 'New')
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true
+{% endcomment %}
+
+{%- if card_product != blank -%}
+  {%- liquid
+    assign is_available = card_product.available
+
+    assign has_compare_at = false
+    if card_product.compare_at_price > card_product.price
+      assign has_compare_at = true
+      assign discount_diff = card_product.compare_at_price | minus: card_product.price
+      assign discount_pct = discount_diff | times: 100 | divided_by: card_product.compare_at_price
+    endif
+
+    assign badge_text = custom_badge
+    if badge_text == blank
+      if is_available == false
+        assign badge_text = 'Sold Out'
+      elsif card_product.tags contains 'bestseller' or card_product.tags contains 'Best Seller'
+        assign badge_text = 'Best seller'
+      elsif card_product.tags contains 'top-rated' or card_product.tags contains 'Top Rated'
+        assign badge_text = 'Top rated'
+      elsif card_product.tags contains 'new' or card_product.tags contains 'New'
+        assign badge_text = 'New'
+      endif
+    endif
+
+    comment
+      Review rating extraction from standard Shopify metafields if available.
+      If no review source exists, the rating block is omitted to avoid fabricating commerce data.
+    endcomment
+    assign rating_val = card_product.metafields.reviews.rating.value.rating | default: card_product.metafields.reviews.rating.value
+    assign rating_count = card_product.metafields.reviews.rating_count.value | default: card_product.metafields.reviews.rating_count
+  -%}
+
+  <article class="purelane-glass purelane-card glass card purelane-rv rv">
+    <div class="purelane-card-shot shot">
+      {%- if badge_text != blank -%}
+        <span class="purelane-pill pill {% if is_available == false %}purelane-cut-soldout{% endif %}">
+          {{ badge_text }}
+        </span>
+      {%- endif -%}
+
+      {%- liquid
+        assign theme_asset_img = blank
+        if card_product.tags contains 'no-image-test'
+          assign theme_asset_img = blank
+        elsif card_product.handle contains 'disinfectant' or card_product.handle contains 'ultra-concentrated'
+          assign theme_asset_img = 'purelane-disinfectant-spray.jpg'
+        elsif card_product.handle contains 'washing' or card_product.handle contains 'descaler'
+          assign theme_asset_img = 'purelane-washing-machine-cleaner.jpg'
+        elsif card_product.handle contains 'floor-cleaner'
+          assign theme_asset_img = 'purelane-floor-cleaner.jpg'
+        elsif card_product.handle contains 'tap-cleaner' or card_product.handle contains 'glass'
+          assign theme_asset_img = 'purelane-tap-cleaner.jpg'
+        elsif card_product.handle contains 'copper' or card_product.handle contains 'brass' or card_product.handle contains 'bronze'
+          assign theme_asset_img = 'purelane-copper-cleaner.jpg'
+        elsif card_product.handle contains 'kitchen-cleaner'
+          assign theme_asset_img = 'purelane-kitchen-cleaner.jpg'
+        endif
+      -%}
+
+      {%- if theme_asset_img != blank -%}
+        <a href="{{ card_product.url }}" class="purelane-card-image-link" tabindex="-1" aria-hidden="true">
+          <img
+            src="{{ theme_asset_img | asset_url }}"
+            alt="{{ card_product.title | escape }}"
+            class="purelane-pimg pimg"
+            loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+            decoding="async"
+            width="600"
+            height="600"
+          >
+        </a>
+      {%- elsif card_product.tags contains 'no-image-test' -%}
+        <a href="{{ card_product.url }}" class="purelane-card-image-link" tabindex="-1" aria-hidden="true">
+          <div class="purelane-hp-fallback" role="img" aria-label="{{ card_product.title | escape }}">
+            <svg viewBox="0 0 130 200" width="130" height="200" aria-hidden="true">
+              <defs>
+                <linearGradient id="fallbackCardG-{{ card_product.id }}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7C8B78"/>
+                  <stop offset="0.6" stop-color="#677563"/>
+                  <stop offset="1" stop-color="#556451"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="65" cy="190" rx="40" ry="7" fill="#242321" opacity=".12"/>
+              <path d="M40 60V48c0-7 5-12 12-12h13c8 0 13 6 13 13v11Z" fill="#D8CBB9"/>
+              <rect x="41" y="62" width="36" height="16" rx="4" fill="#7C8B78"/>
+              <path d="M28 96c0-11 6-18 15-24v-8h33v8c9 6 15 13 15 24v62c0 12-8 20-21 20H49c-13 0-21-8-21-20Z" fill="url(#fallbackCardG-{{ card_product.id }})" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+              <rect x="31" y="112" width="66" height="60" rx="6" fill="#FFFDF8" opacity=".92"/>
+              <text x="64" y="140" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.6" font-weight="800" letter-spacing=".7" fill="#242321">PURELANE</text>
+              <text x="64" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#7C8B78">SKINCARE</text>
+            </svg>
+          </div>
+        </a>
+      {%- elsif card_product.featured_image != blank -%}
+        <a href="{{ card_product.url }}" class="purelane-card-image-link" tabindex="-1" aria-hidden="true">
+          <img
+            src="{{ card_product.featured_image | image_url: width: 600 }}"
+            srcset="
+              {{ card_product.featured_image | image_url: width: 300 }} 300w,
+              {{ card_product.featured_image | image_url: width: 600 }} 600w
+            "
+            sizes="(min-width: 860px) 25vw, 50vw"
+            alt="{{ card_product.featured_image.alt | default: card_product.title | escape }}"
+            class="purelane-pimg pimg"
+            loading="{% if lazy_load == false %}eager{% else %}lazy{% endif %}"
+            decoding="async"
+            width="{{ card_product.featured_image.width }}"
+            height="{{ card_product.featured_image.height }}"
+          >
+        </a>
+      {%- else -%}
+        <a href="{{ card_product.url }}" class="purelane-card-image-link" tabindex="-1" aria-hidden="true">
+          <div class="purelane-hp-fallback" role="img" aria-label="{{ card_product.title | escape }}">
+            <svg viewBox="0 0 130 200" width="130" height="200" aria-hidden="true">
+              <defs>
+                <linearGradient id="fallbackCardG-{{ card_product.id }}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7C8B78"/>
+                  <stop offset="0.6" stop-color="#677563"/>
+                  <stop offset="1" stop-color="#556451"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="65" cy="190" rx="40" ry="7" fill="#242321" opacity=".12"/>
+              <path d="M40 60V48c0-7 5-12 12-12h13c8 0 13 6 13 13v11Z" fill="#D8CBB9"/>
+              <rect x="41" y="62" width="36" height="16" rx="4" fill="#7C8B78"/>
+              <path d="M28 96c0-11 6-18 15-24v-8h33v8c9 6 15 13 15 24v62c0 12-8 20-21 20H49c-13 0-21-8-21-20Z" fill="url(#fallbackCardG-{{ card_product.id }})" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+              <rect x="31" y="112" width="66" height="60" rx="6" fill="#FFFDF8" opacity=".92"/>
+              <text x="64" y="140" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.6" font-weight="800" letter-spacing=".7" fill="#242321">PURELANE</text>
+              <text x="64" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#7C8B78">SKINCARE</text>
+            </svg>
+          </div>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <h4 class="purelane-card-title">
+      <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+    </h4>
+
+    {%- if rating_val != blank -%}
+      <div class="purelane-rate rate">
+        <span class="visually-hidden">Rating: {{ rating_val | round: 1 }} out of 5 stars</span>
+        <b aria-hidden="true">★ {{ rating_val | round: 1 }}</b>
+        {%- if rating_count != blank -%}
+          · {{ rating_count }} reviews
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="purelane-pr pr">
+      <span class="visually-hidden">Price:</span>
+      <strong>{{ card_product.price | money }}</strong>
+      {%- if has_compare_at -%}
+        <span class="visually-hidden">Original price:</span>
+        <s>{{ card_product.compare_at_price | money }}</s>
+        <em>{{ discount_pct }}% off</em>
+      {%- endif -%}
+    </div>
+
+    {%- assign product_form_id = 'quick-add-' | append: section.id | append: card_product.id -%}
+    <product-form data-section-id="{{ section.id }}" class="purelane-card-form">
+      {%- form 'product',
+        card_product,
+        id: product_form_id,
+        class: 'form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ card_product.selected_or_first_available_variant.id }}"
+          class="product-variant-id"
+          {% if is_available == false %}
+            disabled
+          {% endif %}
+        >
+        {%- if is_available -%}
+          <button
+            id="{{ product_form_id }}-submit"
+            type="submit"
+            name="add"
+            class="purelane-btn purelane-btn-ghost purelane-btn-sm btn btn-ghost btn-sm"
+            aria-haspopup="dialog"
+            aria-label="Add {{ card_product.title | escape }} to cart"
+          >
+            <span>Add to cart</span>
+            <span class="sold-out-message hidden">Sold out</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        {%- else -%}
+          <button
+            id="{{ product_form_id }}-submit"
+            type="submit"
+            name="add"
+            class="purelane-btn purelane-btn-ghost purelane-btn-sm btn btn-ghost btn-sm purelane-btn-disabled"
+            disabled="disabled"
+            aria-disabled="true"
+            aria-label="Sold out - {{ card_product.title | escape }}"
+          >
+            <span>Sold out</span>
+          </button>
+        {%- endif -%}
+      {%- endform -%}
+    </product-form>
+  </article>
+{%- endif -%}

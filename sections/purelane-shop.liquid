@@ -1,0 +1,100 @@
+{%- comment -%}
+  Purelane Shop / Product Grid Section
+  Authoritative Implementation for Troopod Shopify Assignment (Milestone 3)
+{%- endcomment -%}
+
+<section
+  id="shop"
+  class="purelane-section purelane-shop-section sec"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-shop"
+>
+  <div class="purelane-wrap wrap">
+    <div class="purelane-panel-head panel-head purelane-rv rv">
+      {%- if section.settings.kicker != blank -%}
+        <span class="purelane-kicker kicker">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="purelane-d2 d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <div class="purelane-rule rule" aria-hidden="true">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+        </svg>
+        <i></i>
+      </div>
+    </div>
+
+    {%- liquid
+      assign target_collection = section.settings.collection
+      assign limit_count = section.settings.products_to_show | default: 8
+    -%}
+
+    {%- if target_collection != blank and target_collection.products.size > 0 -%}
+      <div class="purelane-shelf shelf">
+        {%- for product in target_collection.products limit: limit_count -%}
+          {% render 'purelane-product-card', card_product: product, lazy_load: true %}
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      {%- comment -%} Theme Editor preview state when collection is unselected/empty {%- endcomment -%}
+      <div class="purelane-shelf shelf purelane-shop-empty-state">
+        <p class="purelane-empty-notice">
+          Select a collection with available products in the Theme Editor to display the product grid.
+        </p>
+      </div>
+    {%- else -%}
+      {%- comment -%} Storefront empty state {%- endcomment -%}
+      <div class="purelane-shop-empty-state">
+        <p class="purelane-empty-notice">
+          No products available in this collection.
+        </p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Shop",
+  "tag": "section",
+  "class": "purelane-shop-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker / Subheading",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Loved by 30,000 homes"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "label": "Products to Show",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Shop"
+    }
+  ]
+}
+{% endschema %}
